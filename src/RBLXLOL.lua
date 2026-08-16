@@ -204,5 +204,5 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
             Rayfield:Destroy()
          end-- The function that takes place when the keybind is pressed
       -- The variable (Keybind) is a boolean for whether the keybind is being held or not (HoldToInteract needs to be true)
-      end,
-   })
+      end})
+   end})
