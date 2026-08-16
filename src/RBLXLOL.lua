@@ -46,7 +46,7 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
      if game.PlaceId == 17625359962 then
         local RivalsTab = Window:CreateTab("Rivals", "bow-arrow")
      end
-     
+
 
      -- Sliders --
 
@@ -77,7 +77,7 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
      })
      local Slider = Tab:CreateSlider({
         Name = "FOV Slider",
-        Range = {70, 100},
+        Range = {70, 150},
         Increment = 1,
         Suffix = "FOV",
         CurrentValue = 70,
@@ -95,35 +95,31 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
          CurrentValue = false,
          Flag = "ESPToggle", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
          Callback = function (Value)
-            
-            if Value == true then
-               local Players = game:GetService("Players"):GetChildren()
-            local highlight = Instance.new("Highlight")
-            highlight.Name = "Highlight"
-          
-      
-            for i, v in pairs(Players) do
-               repeat task.wait() until v.Character
-               local highlightClone = highlight:Clone()
-               highlightClone.Adornee = v.Character
-               highlightClone.Parent = v.Character:FindFirstChild("HumanoidRootPart")
+
+               if Value == true then
+                  local Players = game:GetService("Players"):GetPlayers()
+                  local highlight = Instance.new("Highlight")
+                  highlight.Name = "Highlight"
+
+                     for i, v in pairs(Players) do
+                        repeat task.wait() until v.Character
+                        local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+
+
+                  if rootPart then
+                     local existingHighlight = rootPart:FindFirstChild("Highlight")
+
+
+                     if not existingHighlight then
+                        local highlightClone = highlight:Clone()
+                        highlightClone.Adornee = v.Character
+                        highlightClone.Parent = rootPart
+                     end
+                  end
+               end
             end
-      
-      
-            game.Players.PlayerAdded:Connect(function(player)
-               repeat task.wait() until player.Character
-               local highlightClone = highlight:Clone()
-               highlightClone.Adornee = player.Character
-               highlightClone.Parent = player.Character:FindFirstChild("HumanoidRootPart")
-            end)
-         else
-            highlight:Destroy()
-            highlightClone:Destroy()
-      
-            end
-            
-         end,
-      })
+         end
+         })
 
 
     -- Rivals --
@@ -133,47 +129,80 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
          CurrentValue = false,
          Flag = "ESPToggle", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
          Callback = function (Value)
-            
+
             if Value == true then
+                  local Players = game:GetService("Players"):GetPlayers()
+                  local highlight = Instance.new("Highlight")
+                  highlight.Name = "Highlight"
+
+                     for i, v in pairs(Players) do
+                        repeat task.wait() until v.Character
+                        local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+
+
+                  if rootPart then
+                     local existingHighlight = rootPart:FindFirstChild("Highlight")
+
+
+                     if not existingHighlight then
+                        local highlightClone = highlight:Clone()
+                        highlightClone.Adornee = v.Character
+                        highlightClone.Parent = rootPart
+                     end
+                  end
+               end
+            elseif Value == false then
                local Players = game:GetService("Players"):GetChildren()
-            local highlight = Instance.new("Highlight")
-            highlight.Name = "Highlight"
-          
-      
-            for i, v in pairs(Players) do
-               repeat task.wait() until v.Character
-               local highlightClone = highlight:Clone()
-               highlightClone.Adornee = v.Character
-               highlightClone.Parent = v.Character:FindFirstChild("HumanoidRootPart")
+
+      for i, v in pairs(Players) do
+         local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+
+         if rootPart then
+            -- Check if player already has the highlight
+            local existingHighlight = rootPart:FindFirstChild("Highlight")
+            existingHighlight:Destroy()
+
+            if not existingHighlight then
+               print("NO HIGHLIGHT")
             end
-      
-      
-            game.Players.PlayerAdded:Connect(function(player)
-               repeat task.wait() until player.Character
-               local highlightClone = highlight:Clone()
-               highlightClone.Adornee = player.Character
-               highlightClone.Parent = player.Character:FindFirstChild("HumanoidRootPart")
-            end)
-         else
-            highlight:Destroy()
-            highlightClone:Destroy()
-      
+         end
+      end
+
+      game.Players.PlayerAdded:Connect(function(player)
+         player.CharacterAdded:Connect(function(character) -- Better way to wait for the character
+            local rootPart = character:WaitForChild("HumanoidRootPart")
+
+            -- Check if the new player already has the highlight
+            local existingHighlight = rootPart:FindFirstChild("Highlight")
+
+            if existingHighlight then
+               existingHighlight:Destroy()
             end
-            
-         end,
-      })
+
+            if not existingHighlight then
+               print("NO HIGHLIGHT")
+            end
+
+         end)
+
+      end)
+
+   end
+   end
+   })
 
       local RivalsAimToggle = RivalsTab:CreateToggle({
          Name = "Aim Toggle",
          CurrentValue = false,
          Flag = "AimToggle", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
          Callback = function (Value)
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/NoxDivina/RBLXLOL-V1/refs/heads/main/Loadstrings/Aimbot.lua"))()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/NoxDivina/RBLXLOL/refs/heads/main/Loadstrings/Aimbot.lua"))()
             -- THIS IS NOT FINAL ^^^ --
-      local RivalsSkinchanger -- PLACEHOLDER // I don't know how to make a skinchanger yet. 
+
+      local RivalsSkinchanger -- PLACEHOLDER // I don't know how to make a skinchanger yet.
 
       -- Buttons --
-   
+
       local Button = Tab2:CreateButton({
          Name = "Dex Explorer",
          Callback = function()
@@ -199,7 +228,7 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
       Flag = "PanicKeybind", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
       Callback = function(Keybind)
          local UIS = game:GetService("UserInputService")
-         
+
          if UIS.InputBegan == Enum.KeyCode.Period then
             Rayfield:Destroy()
          end-- The function that takes place when the keybind is pressed
