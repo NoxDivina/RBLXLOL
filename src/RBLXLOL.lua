@@ -115,6 +115,24 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
                         highlightClone.Adornee = v.Character
                         highlightClone.Parent = rootPart
                      end
+
+                  else
+                     if Value == false then
+                        local Players = game:GetService("Players"):GetChildren()
+
+                     for i, v in pairs(Players) do
+                        local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+
+                        if rootPart then
+                           local existingHighlight = rootPart:FindFirstChild("Highlight")
+                           existingHighlight:Destroy()
+
+                        if not existingHighlight then
+                           print("NO HIGHLIGHT")
+                        end
+                      end
+                     end
+                     end
                   end
                end
             end
@@ -225,7 +243,7 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
       Name = "Panic Keybind",
       CurrentKeybind = "Period",
       HoldToInteract = false,
-      Flag = "PanicKeybind", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
+      Flag = "PanicKeybind",
       Callback = function(Keybind)
          local UIS = game:GetService("UserInputService")
 
