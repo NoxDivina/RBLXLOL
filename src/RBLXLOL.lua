@@ -148,7 +148,7 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
          Flag = "ESPToggle", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
          Callback = function (Value)
 
-            if Value == true then
+            if Value == true then      -- FUNC THAT HAPPENS WHEN TOGGLE IS ON
                   local Players = game:GetService("Players"):GetPlayers()
                   local highlight = Instance.new("Highlight")
                   highlight.Name = "Highlight"
@@ -169,22 +169,41 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
                      end
                   end
                end
-            elseif Value == false then
-               local Players = game:GetService("Players"):GetChildren()
 
-      for i, v in pairs(Players) do
-         local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+            elseif Value == false then    -- FUNC THAT HAPPENS WHEN TOGGLE IS OFF
+               	local Players = game:GetService("Players"):GetChildren()
+	               for i, v in pairs(Players) do
+		            local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
 
-         if rootPart then
-            -- Check if player already has the highlight
-            local existingHighlight = rootPart:FindFirstChild("Highlight")
-            existingHighlight:Destroy()
+		            if rootPart then
+			            -- Check if player already has the highlight
+			            local existingHighlight = rootPart:FindFirstChild("Highlight")
+			            existingHighlight:Destroy()
 
-            if not existingHighlight then
-               print("NO HIGHLIGHT")
-            end
-         end
-      end
+			         if not existingHighlight then
+				         print("NO HIGHLIGHT")
+			         end
+		         end
+	         end
+
+	game.Players.PlayerAdded:Connect(function(player)
+		player.CharacterAdded:Connect(function(character) -- Better way to wait for the character
+			local rootPart = character:WaitForChild("HumanoidRootPart")
+
+			-- Check if the new player already has the highlight
+			local existingHighlight = rootPart:FindFirstChild("Highlight")
+
+			if existingHighlight then
+				existingHighlight:Destroy()
+			end
+
+			if not existingHighlight then
+				print("NO HIGHLIGHT")
+			end
+
+		end)
+
+	end)
 
       game.Players.PlayerAdded:Connect(function(player)
          player.CharacterAdded:Connect(function(character) -- Better way to wait for the character
